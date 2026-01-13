@@ -1,8 +1,12 @@
-// index.js
 const express = require("express");
 const mongoose = require("mongoose");
 const dotenv = require("dotenv");
 const cors = require("cors");
+
+const itemRoutes = require("./routes/items");
+const contactRoutes = require("./routes/contactRoutes");
+const authRoutes = require("./routes/authRoutes");
+const uploadRoutes = require("./routes/uploadRoutes"); // إضافة route الرفع
 
 dotenv.config();
 
@@ -12,29 +16,22 @@ app.use(express.json());
 
 const PORT = process.env.PORT || 5000;
 
-// Connect to MongoDB
+// الاتصال ب MongoDB
 mongoose.connect(process.env.MONGO_URI)
   .then(() => console.log("MongoDB connected"))
   .catch(err => console.log("MongoDB connection error:", err));
 
-// Basic route
-app.get("/", (req, res) => {
-  res.send("Server is running");
-});
+// Route أساسي
+app.get("/", (req, res) => res.send("Server is running"));
+
+// جعل مجلد الصور متاحًا
+app.use('/uploads', express.static('uploads'));
 
 // Routes
-const itemRoutes = require("./routes/items");
 app.use("/items", itemRoutes);
-// const contactRoutes = require("./routes/contact");
-// app.use("/contact", contactRoutes);
-const contactRoutes = require("./routes/contactRoutes");
 app.use("/api", contactRoutes);
-const authRoutes = require("./routes/authRoutes");
 app.use("/api/auth", authRoutes);
+app.use("/api", uploadRoutes); // Route رفع الصور
 
-
-// Start server
-app.listen(PORT, () => {
-  console.log(`Server running on port ${PORT}`);
-});
-
+// بدء السيرفر
+app.listen(PORT, () => console.log(`Server running on port ${PORT}`));
