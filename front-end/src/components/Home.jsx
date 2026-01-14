@@ -7,6 +7,7 @@ import Skills from "./sections/Skills";
 import Work from "./sections/Work";
 import Services from "./sections/Services";
 import Testimonials from "./sections/Testimonials";
+import MultiImageUpload from "./sections/MultiImageUpload";
 
 
 
@@ -205,6 +206,10 @@ const Home = () => {
         <About />
         <Skills />
         <Work />
+        <section style={{ padding: "40px" }}>
+        <h2>Upload Images</h2>
+        <MultiImageUpload />
+      </section>
        <Services />
        <Testimonials />
        <Contact />
